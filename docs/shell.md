@@ -208,6 +208,28 @@ requires an entry to be selected first (see `entry`/`cd`). Either way, a
 missing selection, an unknown repo, or a copy failure reports a clean
 error instead of crashing.
 
+**`backup`** — back up the current selection into a dated folder, or a
+`.tar.gz` with `--compress`, named `<entry_id>_<date>_<time>`:
+
+```
+> files backup
+backed up 2 file(s) to /home/user/D_800000_20260917_143022
+
+> files backup --compress
+backed up 2 file(s) to /home/user/D_800000_20260917_143530.tar.gz
+
+> files backup --dest /tmp/backups --compress
+backed up 2 file(s) to /tmp/backups/D_800000_20260917_143611.tar.gz
+```
+
+Requires a current entry (used in the name) and a non-empty selection.
+`--dest <path>` sets the parent directory the folder/archive is created
+in (default: cwd), creating it if it doesn't exist. Without `--compress`,
+files are copied flat into `<dest>/<entry_id>_<date>_<time>/`; with it,
+they're added flat (by basename) into `<dest>/<entry_id>_<date>_<time>.tar.gz`
+instead. A missing selection, a missing entry, or a filesystem error
+reports a clean error instead of crashing.
+
 ### Extending `files` with plugins
 
 Any `.py` file dropped into a plugin directory that defines a `FilePlugin`
@@ -250,7 +272,7 @@ usage and, if any plugins are loaded, their names.
 Plugins are scanned from two places, in order (a later one overrides an
 earlier plugin of the same `name`):
 1. `onedep_manager/shell/plugins/` — shipped with this repo (this is
-   where `copy` itself lives)
+   where `copy` and `backup` themselves live)
 2. `~/.onedep/shell/plugins/` — yours, personal or team, no packaging or
    reinstall needed
 
